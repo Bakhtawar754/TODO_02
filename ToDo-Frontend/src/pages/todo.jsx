@@ -12,8 +12,8 @@ export default function Todo() {
     axios.get("http://localhost:5000/api/todos", {
       headers: { Authorization: token }
     })
-    .then(res => setTodos(res.data))
-    .catch(err => console.log(err));
+      .then(res => setTodos(res.data))
+      .catch(err => console.log(err));
   }, []);
 
   // Add or Edit todo
@@ -25,21 +25,21 @@ export default function Todo() {
       axios.put(`http://localhost:5000/api/todos/${editId}`, { text }, {
         headers: { Authorization: token }
       })
-      .then(res => {
-        setTodos(todos.map(t => t._id === editId ? res.data : t));
-        setText("");
-        setEditId(null);
-      });
-    } 
+        .then(res => {
+          setTodos(todos.map(t => t._id === editId ? res.data : t));
+          setText("");
+          setEditId(null);
+        });
+    }
     // If adding new
     else {
       axios.post("http://localhost:5000/api/todos", { text }, {
         headers: { Authorization: token }
       })
-      .then(res => {
-        setTodos([...todos, res.data]);
-        setText("");
-      });
+        .then(res => {
+          setTodos([...todos, res.data]);
+          setText("");
+        });
     }
   };
 
@@ -48,7 +48,7 @@ export default function Todo() {
     axios.delete(`http://localhost:5000/api/todos/${id}`, {
       headers: { Authorization: token }
     })
-    .then(() => setTodos(todos.filter(t => t._id !== id)));
+      .then(() => setTodos(todos.filter(t => t._id !== id)));
   };
 
   // Mark todo as completed
@@ -56,20 +56,23 @@ export default function Todo() {
     axios.put(`http://localhost:5000/api/todos/${id}/toggle`, {}, {
       headers: { Authorization: token }
     })
-    .then(res => setTodos(todos.map(t => t._id === id ? res.data : t)));
+      .then(res => setTodos(todos.map(t => t._id === id ? res.data : t)));
   };
 
   return (
+
     <div className="todo-container">
-      <h2>My To-Do List</h2>
+      <div className="punch-holes" style={{ width: "300px", height: "50px" }}></div>
+
+  <h2>To-Do List_ </h2>
 
       {/* Input and Button */}
       <div className="todo-input">
-        <input 
-          type="text" 
-          placeholder="Enter a task..." 
-          value={text} 
-          onChange={(e) => setText(e.target.value)} 
+        <input
+          type="text"
+          placeholder="Enter a task..."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
         />
         <button onClick={saveTodo}>
           {editId ? "Update" : "Add"}
@@ -88,6 +91,8 @@ export default function Todo() {
           </div>
         ))}
       </div>
+
+
     </div>
   );
 }
